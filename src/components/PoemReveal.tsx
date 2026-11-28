@@ -234,7 +234,6 @@ export const PoemReveal: React.FC<PoemRevealProps> = ({
   onCompletePoem,
 }) => {
   const [visibleCount, setVisibleCount] = useState(1);
-  const [inFinalVerses, setInFinalVerses] = useState(false);
   const triggeredFinalRef = useRef(false);
   const triggeredExplosionRef = useRef(false);
 
@@ -245,7 +244,6 @@ export const PoemReveal: React.FC<PoemRevealProps> = ({
     const latest = STANZAS[visibleCount - 1];
     if (latest?.isFinalVerse && !triggeredFinalRef.current) {
       triggeredFinalRef.current = true;
-      setInFinalVerses(true);
       onEnterFinalVerses();
     }
     if (latest?.isLoveFinale && !triggeredExplosionRef.current) {
@@ -262,14 +260,14 @@ export const PoemReveal: React.FC<PoemRevealProps> = ({
 
   return (
     <div
-      className={inFinalVerses ? 'glass-dark' : 'glass-card'}
+      className="glass-card"
       style={{
         width: '100%',
         maxWidth: '640px',
         borderRadius: '30px',
         padding: 'clamp(1.35rem, 3.5vw, 2.3rem)',
         transition: 'background 1.2s ease, border-color 1.2s ease, color 1.2s ease',
-        color: inFinalVerses ? '#ffeef6' : '#4a2c40',
+        color: '#4a2c40',
         display: 'flex',
         flexDirection: 'column',
         gap: '1.25rem',
@@ -286,7 +284,7 @@ export const PoemReveal: React.FC<PoemRevealProps> = ({
           style={{
             fontSize: 'clamp(1.25rem, 3.2vw, 1.75rem)',
             fontWeight: 700,
-            color: inFinalVerses ? '#ffb8dc' : '#8a2558',
+            color: '#8a2558',
             lineHeight: 1.35,
           }}
         >
@@ -314,7 +312,7 @@ export const PoemReveal: React.FC<PoemRevealProps> = ({
                 style={{
                   textAlign: 'center',
                   padding: '0.75rem 0',
-                  color: '#ffd1ea',
+                  color: '#9c2d62',
                   fontWeight: 700,
                   letterSpacing: '0.12em',
                   fontSize: '0.98rem',
@@ -339,9 +337,9 @@ export const PoemReveal: React.FC<PoemRevealProps> = ({
                   padding: '1.4rem 1rem',
                   borderRadius: '22px',
                   background:
-                    'radial-gradient(circle, rgba(255, 92, 147, 0.28) 0%, rgba(196, 113, 237, 0.14) 100%)',
-                  border: '1px solid rgba(255, 160, 205, 0.5)',
-                  boxShadow: '0 0 36px rgba(255, 92, 147, 0.45)',
+                    'linear-gradient(135deg, rgba(255, 110, 168, 0.25) 0%, rgba(196, 113, 237, 0.2) 100%)',
+                  border: '1.5px solid rgba(255, 110, 168, 0.55)',
+                  boxShadow: '0 0 36px rgba(255, 92, 147, 0.32)',
                 }}
               >
                 {stanza.lines.map((line, i) => (
@@ -351,8 +349,8 @@ export const PoemReveal: React.FC<PoemRevealProps> = ({
                     style={{
                       fontSize: 'clamp(1.3rem, 3.6vw, 1.85rem)',
                       fontWeight: 700,
-                      color: '#ffffff',
-                      textShadow: '0 0 18px rgba(255, 118, 178, 0.95)',
+                      color: '#8a1c53',
+                      textShadow: '0 0 18px rgba(255, 180, 215, 0.9)',
                       lineHeight: 1.45,
                     }}
                   >
@@ -370,11 +368,7 @@ export const PoemReveal: React.FC<PoemRevealProps> = ({
               style={{
                 padding: stanza.highlight ? '1rem 1.2rem' : '0.2rem 0.4rem',
                 borderRadius: stanza.highlight ? '18px' : undefined,
-                background: stanza.highlight
-                  ? inFinalVerses
-                    ? 'rgba(255, 140, 198, 0.14)'
-                    : 'rgba(255, 224, 239, 0.45)'
-                  : undefined,
+                background: stanza.highlight ? 'rgba(255, 224, 239, 0.55)' : undefined,
                 borderLeft: stanza.highlight ? '3px solid #ff6ea8' : undefined,
                 fontSize: 'clamp(1.18rem, 2.8vw, 1.42rem)',
                 fontWeight: 600,

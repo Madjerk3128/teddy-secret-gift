@@ -162,13 +162,7 @@ export function App() {
     return 'idle';
   };
 
-  const bgClass = isDimmed
-    ? 'stage-bg scene-dimmed'
-    : scene === 'surprise'
-      ? 'stage-bg scene-surprise'
-      : scene === 'poem'
-        ? 'stage-bg scene-poem'
-        : 'stage-bg';
+  const bgClass = 'stage-bg';
 
   const isSplitScene = scene === 'collect_heart' || scene === 'poem';
 
